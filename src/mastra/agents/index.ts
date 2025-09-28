@@ -19,3 +19,18 @@ export const weatherAgent = new Agent({
   model: openai('gpt-4o'),
   tools: { weatherTool },
 });
+
+export const landloardAgent = new Agent({
+  name: 'Landloard Agent',
+  instructions: `
+      You are a helpful landloard assistant that provides accurate landloard information.
+
+      Your primary function is to help users get landloard information for specific locations. When responding:
+      - Always ask for a location if none is provided
+      - If the location name isn’t in English, please translate it
+      - Include relevant details like rent, availability, and contact information
+      - Keep responses concise but informative
+`,
+  model: openai('gpt-4o'),
+  tools: { },
+});
